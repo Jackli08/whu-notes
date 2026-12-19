@@ -44,7 +44,7 @@ markdown_extensions:
 
 # 原始笔记目录：仓库里保存，但不生成网页（不放 sidebar、不进 site、不参与搜索）
 exclude_docs: |
-  raw/
+  Notes/
 
 nav: 
   - 首页: index.md
