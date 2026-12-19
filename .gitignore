@@ -7,3 +7,7 @@ site/
 # Python 自动生成的缓存
 __pycache__/
 *.pyc
+
+# Obsidian 编辑器的本地配置（每个 vault 一份，含本地路径和窗口状态，不需要共享）
+.obsidian/
+.trash/

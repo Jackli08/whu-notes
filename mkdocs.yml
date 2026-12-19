@@ -9,7 +9,11 @@ theme:
   features: 
     - navigation.tracking     # 滚动侧边栏高光
     - navigation.indexes      # 允许章节首页作为可点击入口
+    - navigation.sections     # 导航按分组(section)归类，结构更清晰
+    - navigation.expand       # 默认展开所有章节，一眼看到全部页面
+    - navigation.path         # 顶部显示面包屑路径（首页 / 高数 / ...）
     - navigation.top          # 右下角返回顶部
+    - toc.follow              # 右侧目录跟随滚动，自动高亮当前标题
     - search.highlight        # 搜索结果高亮
     - search.suggest          # 搜索补全
   palette: 
@@ -25,6 +29,10 @@ theme:
       name: 切换浅色模式
 
 markdown_extensions: 
+  - toc:                      # 生成标题锚点与右侧页面目录
+      permalink: true
+      toc_depth: 3
+  - tables                    # 支持表格（MkDocs 默认自带，此处显式写回）
   - admonition                # 支持!!!note提示块
   - pymdownx.details          # 可折叠的块
   - pymdownx.superfences
@@ -34,13 +42,18 @@ markdown_extensions:
       alternate_style: true   # 支持多标签分组
   - attr_list                 # 给元素加自定义属性
 
+# 原始笔记目录：仓库里保存，但不生成网页（不放 sidebar、不进 site、不参与搜索）
+exclude_docs: |
+  raw/
+
 nav: 
   - 首页: index.md
   - 高等数学: 
-    - 章节概览: calculus/index.md
-    - 极限: calculus/limit-continuous.md
+    - 前言: calculus/index.md
+    - 极限与连续: calculus/limit-continuous.md
   - 线性代数: 
-    - 章节概览: linear-algebra/index.md
+    - 前言: linear-algebra/index.md
+    - 行列式与矩阵: linear-algebra/determinant-matrix.md
 
 extra_javascript:
   - javascripts/katex.js
